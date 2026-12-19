@@ -45,12 +45,19 @@ public class CPHInline
         // Initialisation de la session et réinitialisation des scores
         CPH.SetGlobalVar("Quizz_Scores", new Dictionary<string, int>(), false);
         CPH.SetGlobalVar("Quizz_IsActive", true, false);
+        CPH.SetGlobalVar("Quizz_StopRequested", false, false);
 
         CPH.SendMessage($"Début du quizz de {totalQuestions} questions ! Vous avez 60 secondes pour répondre à chaque question.");
         CPH.Wait(3000);
 
         for (int i = 0; i < totalQuestions; i++)
         {
+            // Arrêt demandé avant la première question ou pendant une pause de 3 s
+            if (CPH.GetGlobalVar<bool>("Quizz_StopRequested", false))
+            {
+                break;
+            }
+
             string question = questions[i].Item1;
             string rawAnswer = questions[i].Item2;
 
@@ -68,7 +75,8 @@ public class CPHInline
 
             while (elapsedMs < maxWaitMs)
             {
-                if (CPH.GetGlobalVar<bool>("Quizz_QuestionAnswered", false))
+                if (CPH.GetGlobalVar<bool>("Quizz_QuestionAnswered", false) ||
+                    CPH.GetGlobalVar<bool>("Quizz_StopRequested", false))
                 {
                     break;
                 }
@@ -79,13 +87,14 @@ public class CPHInline
 
             // Clôture de la question en cours
             bool answered = CPH.GetGlobalVar<bool>("Quizz_QuestionAnswered", false);
+            bool stopRequested = CPH.GetGlobalVar<bool>("Quizz_StopRequested", false);
             string winner = CPH.GetGlobalVar<string>("Quizz_Winner", false);
 
             if (answered)
             {
                 CPH.SendMessage($"Bravo @{winner} ! La bonne réponse était bien : {rawAnswer}");
             }
-            else
+            else if (!stopRequested)
             {
                 CPH.SendMessage($"Temps écoulé ! La bonne réponse était : {rawAnswer}");
             }
@@ -93,13 +102,24 @@ public class CPHInline
             // Nettoyage de l'état courant
             CPH.SetGlobalVar("Quizz_CurrentAnswer", "", false);
             CPH.SetGlobalVar("Quizz_QuestionAnswered", false, false);
+            CPH.SetGlobalVar("Quizz_Winner", "", false);
+
+            // Si un arrêt a été demandé, sauter la pause de 3 s et clôturer
+            if (stopRequested)
+            {
+                break;
+            }
 
             // Courte pause entre les questions (3 secondes)
             CPH.Wait(3000);
         }
 
-        // Clôture du quizz
+        // Clôture unique du quizz
         CPH.SetGlobalVar("Quizz_IsActive", false, false);
+        CPH.SetGlobalVar("Quizz_StopRequested", false, false);
+        CPH.SetGlobalVar("Quizz_CurrentAnswer", "", false);
+        CPH.SetGlobalVar("Quizz_QuestionAnswered", false, false);
+        CPH.SetGlobalVar("Quizz_Winner", "", false);
         CPH.SendMessage("Le quizz est terminé ! Voici les scores :");
         CPH.Wait(1000);
 

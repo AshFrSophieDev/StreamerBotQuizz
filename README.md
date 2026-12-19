@@ -39,14 +39,20 @@ Quel est le métal représenté par le symbole Fe ?|Fer
    ```
 5. Cliquez sur **Save and Compile**.
 
-### Action 2 : `QuizzAnswer`
+### Action 2 : `QuizzStop`
+1. Rendez-vous dans l'onglet **Actions** et créez une action nommée **`QuizzStop`**.
+2. Ajoutez un sous-élément : **Core > C# > Execute C# Code**.
+3. Collez le code C# d'arrêt.
+4. Cliquez sur **Save and Compile**.
+
+### Action 3 : `QuizzAnswer`
 1. Créez une action nommée **`QuizzAnswer`**.
 2. Ajoutez un sous-élément : **Core > C# > Execute C# Code** et collez le script de détection des réponses.
 3. Cliquez sur **Save and Compile**.
 4. Dans le panneau **Triggers** (Déclencheurs) de cette action :
    * Clic droit > **Twitch > Chat > Chat Message**.
 
-### Action 3 : `QuizzTop`
+### Action 4 : `QuizzTop`
 1. Créez une action nommée **`QuizzTop`**.
 2. Ajoutez un sous-élément : **Core > C# > Execute C# Code** et collez le script de calcul du classement.
 3. Cliquez sur **Save and Compile**.
@@ -55,11 +61,12 @@ Quel est le métal représenté par le symbole Fe ?|Fer
 
 ## 3. Configuration des commandes de Chat
 
-Dans l'onglet **Commands** de Streamer.bot, créez les deux commandes suivantes :
+Dans l'onglet **Commands** de Streamer.bot, créez les trois commandes suivantes :
 
 | Commande | Action liée | Accès recommandé | Description |
 | :--- | :--- | :--- | :--- |
 | `!quizzstart` | `QuizzStart` | **Modérateurs / Broadcaster** | Démarre la session de questions. |
+| `!quizzstop` | `QuizzStop` | **Modérateurs / Broadcaster** | Arrête la session de questions. |
 | `!quizztop` | `QuizzTop` | **Tout le monde** | Affiche le top 5 actuel dans le chat. |
 
 ---
@@ -71,4 +78,4 @@ Dans l'onglet **Commands** de Streamer.bot, créez les deux commandes suivantes 
 3. Les spectateurs tapent directement leurs propositions dans le chat.
 4. **Si quelqu'un trouve :** Le compte à rebours s'arrête immédiatement, le bot cite le gagnant, ajoute un point à son score, puis lance la question suivante après 3 secondes de pause.
 5. **Si personne ne trouve après 60 secondes :** Le bot donne la réponse et passe automatiquement à la suite.
-6. Une fois toutes les questions passées, le classement des scores est affiché automatiquement.
+6. Un modérateur ou le streamer tape `!quizzstop` dans le chat Twitch. le quizz s'arrête. le classement des scores est affiché automatiquement.

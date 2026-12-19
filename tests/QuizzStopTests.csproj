@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <Target Name="WrapScripts" BeforeTargets="BeforeCompile">
+    <PropertyGroup>
+      <WrappedDir>$(IntermediateOutputPath)wrapped</WrappedDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(WrappedDir)" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\wrap.ps1&quot; -ProjectDir &quot;$(MSBuildProjectDirectory)&quot; -OutDir &quot;$(WrappedDir)&quot;" />
+    <ItemGroup>
+      <Compile Include="$(WrappedDir)\QuizzStart.g.cs" />
+      <Compile Include="$(WrappedDir)\QuizzStop.g.cs" />
+    </ItemGroup>
+  </Target>
+
+</Project>

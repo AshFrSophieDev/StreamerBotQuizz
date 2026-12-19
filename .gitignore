@@ -1,0 +1,12 @@
+# Build artifacts (.NET)
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.cache
+
+# Local/user files
+*.user
+*.suo
+.vs/
