@@ -47,7 +47,7 @@ public class CPHInline
         CPH.SetGlobalVar("Quizz_IsActive", true, false);
         CPH.SetGlobalVar("Quizz_StopRequested", false, false);
 
-        CPH.SendMessage($"Début du quizz de {totalQuestions} questions ! Vous avez 60 secondes pour répondre à chaque question.");
+        CPH.SendMessage("Vous avez 60 secondes pour répondre à chaque question.");
         CPH.Wait(3000);
 
         for (int i = 0; i < totalQuestions; i++)

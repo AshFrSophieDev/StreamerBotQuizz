@@ -74,7 +74,7 @@ Dans l'onglet **Commands** de Streamer.bot, créez les trois commandes suivantes
 ## 4. Déroulement d'une session
 
 1. Un modérateur ou le streamer tape `!quizzstart` dans le chat Twitch.
-2. Le bot annonce le nombre total de questions et pose la première.
+2. Le bot pose la première question
 3. Les spectateurs tapent directement leurs propositions dans le chat.
 4. **Si quelqu'un trouve :** Le compte à rebours s'arrête immédiatement, le bot cite le gagnant, ajoute un point à son score, puis lance la question suivante après 3 secondes de pause.
 5. **Si personne ne trouve après 60 secondes :** Le bot donne la réponse et passe automatiquement à la suite.
